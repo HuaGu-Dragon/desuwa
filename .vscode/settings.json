@@ -6,8 +6,12 @@
         "KEYUP",
         "LCONTROL",
         "libloaderapi",
+        "LMENU",
+        "LSHIFT",
         "minwindef",
         "RCONTROL",
+        "RMENU",
+        "RSHIFT",
         "winuser"
     ]
 }
