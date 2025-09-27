@@ -4,8 +4,10 @@
         "Enigo",
         "KBDLLHOOKSTRUCT",
         "KEYUP",
+        "LCONTROL",
         "libloaderapi",
         "minwindef",
+        "RCONTROL",
         "winuser"
     ]
 }

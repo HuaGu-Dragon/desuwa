@@ -5,8 +5,8 @@ use winapi::{
         libloaderapi::GetModuleHandleA,
         winuser::{
             CallNextHookEx, DispatchMessageA, GetAsyncKeyState, GetMessageA, KBDLLHOOKSTRUCT,
-            SetWindowsHookExA, TranslateMessage, UnhookWindowsHookEx, VK_CONTROL, VK_RETURN,
-            WH_KEYBOARD_LL, WM_KEYDOWN,
+            SetWindowsHookExA, TranslateMessage, UnhookWindowsHookEx, VK_CONTROL, VK_LCONTROL,
+            VK_RCONTROL, VK_RETURN, WH_KEYBOARD_LL, WM_KEYDOWN,
         },
     },
 };
@@ -28,9 +28,13 @@ fn main() {
 unsafe extern "system" fn hook_proc(n_code: i32, w_param: WPARAM, l_param: LPARAM) -> isize {
     let ks = unsafe { &*(l_param as *const KBDLLHOOKSTRUCT) };
     if w_param == WM_KEYDOWN as WPARAM && ks.vkCode == VK_RETURN as u32 {
-        let down = (unsafe { GetAsyncKeyState(VK_CONTROL) } & 0x8000u16 as i16) != 0;
-        let mut enigo = Enigo::new(&Settings::default()).unwrap();
-        enigo.text("desuwa").unwrap();
+        let down = (unsafe { GetAsyncKeyState(VK_CONTROL) } & 0x8000u16 as i16) != 0
+            || (unsafe { GetAsyncKeyState(VK_LCONTROL) } & 0x8000u16 as i16) != 0
+            || unsafe { GetAsyncKeyState(VK_RCONTROL) & 0x8000u16 as i16 } != 0;
+        if !down {
+            let mut enigo = Enigo::new(&Settings::default()).unwrap();
+            enigo.text("desuwa").unwrap();
+        }
     }
 
     unsafe { CallNextHookEx(std::ptr::null_mut(), n_code, w_param, l_param) }
